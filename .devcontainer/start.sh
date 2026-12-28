@@ -21,6 +21,13 @@ GRANT ALL ON stglab.* TO 'stglab'@'localhost';
 SQL
   php "$root/installation/joomla.php" install -n --site-name="STG Laboratorio" --admin-user=Laboratorio --admin-username=editorlab --admin-password="$(cat /root/stg-password)" --admin-email=test@example.org --db-host=localhost --db-user=stglab --db-pass="$DBPASS" --db-name=stglab --db-prefix=lab_
 fi
+# Joomla CLI server derives the base URL from the request path unless pinned.
+origin=http://127.0.0.1:8080
+if [[ -n "${CODESPACE_NAME:-}" ]]; then
+  origin="https://${CODESPACE_NAME}-8080.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
+fi
+[[ "$origin" =~ ^https://[a-zA-Z0-9.-]+$ || "$origin" == http://127.0.0.1:8080 ]] || exit 1
+sed -i "s|live_site = '[^']*';|live_site = '$origin';|" "$root/configuration.php"
 (cd registros/0.2.0-beta && sha256sum -c SHA256SUMS)
 php "$root/cli/joomla.php" extension:install --path="$PWD/registros/0.2.0-beta/pkg_stgbuilder-0.2.0-beta.zip"
 chown -R www-data:www-data "$root"

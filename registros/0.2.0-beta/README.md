@@ -13,3 +13,7 @@ Paquete de pruebas para Joomla 5.4 con MySQL/MariaDB. Incluye com_stgbuilder y l
 ## Resultados de laboratorio
 
 Joomla 5.4.12 limpio, PHP CLI 8.4.27 y MariaDB 11.8.9. Instalación inicial y sucesivas reinstalaciones mediante CLI durante el desarrollo. La compilación archivada pasó reinstalación, carga de recursos del administrador, guardado, publicación, lectura anónima, separación de borrador, restauración y retirada con retorno al texto nativo. Se usó administrador de laboratorio, artículo sintético y estilo predeterminado de ensayo. Las pruebas HTTP no cubren todos los roles, asignación individual, navegación visual, caché ni Joomla 6. No hay certificación de seguridad ni autorización productiva.
+
+## Prueba de navegador adicional
+
+Chromium sin interfaz, con URL base de Joomla fijada en el laboratorio PHP CLI. Se verificó acceso al editor, inserción del diseño de ejemplo, duplicación, deshacer, rehacer, guardado, publicación y carga en una sesión anónima a 375 px con tres secciones y sin desplazamiento horizontal. Una ventana superpuesta de Joomla puede requerir cierre antes de usar el editor. Codespaces sigue pendiente de prueba en la infraestructura de GitHub.
