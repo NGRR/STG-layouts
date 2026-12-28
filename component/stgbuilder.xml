@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade" version="5.0">
+<name>com_stgbuilder</name><version>0.2.0</version><author>STG</author><description>Constructor institucional de composiciones</description><namespace path="src">STG\Component\Stgbuilder</namespace>
+<install><sql><file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file></sql></install>
+<administration><menu>STG Builder</menu><files folder="administrator"><folder>services</folder><folder>src</folder><folder>tmpl</folder><folder>sql</folder><filename>access.xml</filename><filename>config.xml</filename></files></administration>
+<media destination="com_stgbuilder" folder="media"><folder>css</folder><folder>js</folder></media>
+</extension>

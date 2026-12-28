@@ -1,0 +1,17 @@
+<?php
+namespace STG\Component\Stgbuilder\Administrator\View\Workspace;
+defined('_JEXEC') or die;
+use Joomla\CMS\Factory;
+use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use STG\Component\Stgbuilder\Administrator\Service\Store;
+class HtmlView extends BaseHtmlView{
+ public $article=null,$row=[],$history=[],$catalog=[],$q='',$canPublish=false;
+ public function display($tpl=null){
+  Store::manage();$app=Factory::getApplication();$id=$app->input->getInt('id');$this->q=$app->input->getString('q','');
+  if($id){$this->article=Store::article($id);$this->row=Store::row($id);$this->history=Store::history($id);$u=Store::user();$this->canPublish=$u->authorise('core.edit.state','com_stgbuilder')&&$u->authorise('core.edit.state','com_content.article.'.$id);}
+  else $this->catalog=Store::catalog($this->q);
+  $base=preg_replace('~/administrator(?:/index\.php)?$~','',rtrim(\Joomla\CMS\Uri\Uri::base(),'/')).'/';
+  $wa=$app->getDocument()->getWebAssetManager();$wa->registerAndUseStyle('com_stgbuilder.workspace',$base.'media/com_stgbuilder/css/workspace.css',['version'=>'auto']);$wa->registerAndUseScript('com_stgbuilder.workspace',$base.'media/com_stgbuilder/js/workspace.js',['version'=>'auto'],['defer'=>true]);
+  $app->setHeader('Cache-Control','no-store',true);parent::display($tpl);
+ }
+}

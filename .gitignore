@@ -1,0 +1,6 @@
+dist/
+.env*
+*.sql.gz
+configuration.php
+__pycache__/
+*.log

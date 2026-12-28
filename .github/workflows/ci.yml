@@ -1,0 +1,21 @@
+name: STG validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: PHP syntax and security regression
+        run: |
+          php --version
+          find component template tests -name '*.php' -print0 | xargs -0 -n1 php -l
+          php tests/layout.php
+      - name: JS and XML integrity
+        run: |
+          node --check component/media/js/workspace.js
+          python3 -c 'import pathlib,xml.etree.ElementTree as E; [E.parse(p) for p in pathlib.Path(".").rglob("*.xml")]'
+          python3 -m py_compile migration/convert.py
+      - name: Build and verify packages
+        run: python3 build.py dist
