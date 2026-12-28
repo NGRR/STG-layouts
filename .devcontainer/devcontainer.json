@@ -1,0 +1,8 @@
+{
+ "name":"STG · Joomla aislado",
+ "build":{"dockerfile":"Dockerfile"},
+ "forwardPorts":[8080],
+ "portsAttributes":{"8080":{"label":"Joomla de ensayo","onAutoForward":"notify","visibility":"private"}},
+ "otherPortsAttributes":{"onAutoForward":"ignore"},
+ "postStartCommand":"bash .devcontainer/start.sh"
+}
