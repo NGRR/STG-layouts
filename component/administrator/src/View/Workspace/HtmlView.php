@@ -11,7 +11,7 @@ class HtmlView extends BaseHtmlView{
   if($id){$this->article=Store::article($id);$this->row=Store::row($id);$this->history=Store::history($id);$u=Store::user();$this->canPublish=$u->authorise('core.edit.state','com_stgbuilder')&&$u->authorise('core.edit.state','com_content.article.'.$id);}
   else $this->catalog=Store::catalog($this->q);
   $base=preg_replace('~/administrator(?:/index\.php)?$~','',rtrim(\Joomla\CMS\Uri\Uri::base(),'/')).'/';
-  $wa=$app->getDocument()->getWebAssetManager();$wa->registerAndUseStyle('com_stgbuilder.workspace',$base.'media/com_stgbuilder/css/workspace.css',['version'=>'auto']);$wa->registerAndUseScript('com_stgbuilder.workspace',$base.'media/com_stgbuilder/js/workspace.js',['version'=>'auto'],['defer'=>true]);
+  $wa=$app->getDocument()->getWebAssetManager();$wa->registerAndUseStyle('com_stgbuilder.workspace',$base.'media/com_stgbuilder/css/workspace.css',['version'=>'auto']);$wa->registerAndUseScript('com_stgbuilder.runtime',$base.'media/com_stgbuilder/js/runtime.js',['version'=>'auto'],['defer'=>true]);$wa->registerAndUseScript('com_stgbuilder.workspace',$base.'media/com_stgbuilder/js/workspace.js',['version'=>'auto'],['defer'=>true]);
   $app->setHeader('Cache-Control','no-store',true);parent::display($tpl);
  }
 }

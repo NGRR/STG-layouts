@@ -12,7 +12,8 @@ def package(folder,dest):
 for p in root.rglob('*.xml'):ET.parse(p)
 component=out/'com_stgbuilder.zip';template=out/'tpl_stginstitucional.zip'
 package(root/'component',component);package(root/'template',template)
-dest=out/'pkg_stgbuilder-0.2.0-beta.zip'
+version=ET.parse(root/'package/pkg_stgbuilder.xml').findtext('version')
+dest=out/f'pkg_stgbuilder-{version}-alpha.zip'
 with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
     z.write(root/'package/pkg_stgbuilder.xml','pkg_stgbuilder.xml')
     z.write(component,'packages/com_stgbuilder.zip')

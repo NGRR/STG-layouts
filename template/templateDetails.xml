@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="template" client="site" method="upgrade" version="5.0">
-<name>stginstitucional</name><version>0.2.0</version><author>STG</author><description>Plantilla institucional independiente</description>
+<name>stginstitucional</name><version>0.3.0</version><author>STG</author><description>Plantilla institucional independiente</description>
 <files><filename>index.php</filename><filename>templateDetails.xml</filename><folder>html</folder><folder>css</folder></files>
 <positions><position>top</position><position>menu</position><position>breadcrumbs</position><position>above-content</position><position>below-content</position><position>footer</position></positions>
 </extension>

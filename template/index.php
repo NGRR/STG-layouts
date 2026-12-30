@@ -2,6 +2,9 @@
 defined('_JEXEC') or die;
 use Joomla\CMS\Uri\Uri;
 $this->getWebAssetManager()->registerAndUseStyle('template.stginstitucional',preg_replace('~/index\.php/?$~','/',Uri::root()).'templates/stginstitucional/css/site.css',['version'=>'auto']);
+$base=Uri::root();
+$this->getWebAssetManager()->registerAndUseStyle('com_stgbuilder.render',$base.'media/com_stgbuilder/css/render.css',['version'=>'auto']);
+$this->getWebAssetManager()->registerAndUseScript('com_stgbuilder.runtime',$base.'media/com_stgbuilder/js/runtime.js',['version'=>'auto'],['defer'=>true]);
 ?>
 <!DOCTYPE html>
 <html lang="<?= htmlspecialchars($this->language,ENT_QUOTES,'UTF-8') ?>" dir="<?= htmlspecialchars($this->direction,ENT_QUOTES,'UTF-8') ?>">

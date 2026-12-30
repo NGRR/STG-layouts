@@ -25,3 +25,20 @@ foreach(['accordion','quote','hero'] as $type){
 rejects(['type'=>'text','url'=>'https://example.com']);
 check(str_contains(Layout::render(make(['type'=>'cards','items'=>[['label'=>'<x>','value'=>'42']]])),'&lt;x&gt;'),'cards');
 check(str_contains(Layout::render(make(['type'=>'divider'])),'<hr>'),'divider');
+foreach(['tabs','slides'] as $type){
+ $html=Layout::render(make(['type'=>$type,'text'=>'Ensayo','items'=>[['label'=>'<x>','value'=>'<script>']]]),'/sub',true);
+ check(str_contains($html,'data-stgb-interactive="'.$type.'"'),'runtime marker');
+ check(str_contains($html,'&lt;script&gt;'),'interactive escaping');
+ check(str_contains($html,'data-stgb-node="0:0:0"'),'preview selection marker');
+ check(!str_contains(Layout::render(make(['type'=>$type,'items'=>[]])),'data-stgb-node'),'frontend no editor selection');
+}
+rejects(['type'=>'button','url'=>'javascript:alert(1)']);
+check(str_contains(Layout::render(make(['type'=>'button','url'=>'images/test.pdf','text'=>'Ver'])),'stgb-button'),'button renderer');
+check(str_contains(Layout::render(make(['type'=>'spacer'])),'stgb-spacer'),'spacer renderer');
+$design=['version'=>1,'sections'=>[['style'=>'accent','spacing'=>'large','stack'=>'tablet','gap'=>'small','width'=>'narrow','columns'=>[[['type'=>'heading','text'=>'Ensayo']]]]]];
+$encoded=Layout::encode(Layout::decode(json_encode($design)));
+check(str_contains($encoded,'"spacing":"large"'),'section setting persisted');
+check(str_contains(Layout::render($encoded),'stgb-stack-tablet'),'responsive class');
+$design['sections'][0]['spacing']='evil"><script>';
+try{Layout::decode(json_encode($design));throw new \Exception('Aceptó estilo inválido');}catch(\RuntimeException $e){check($e->getCode()===400,'style rejection');}
+echo "OK extended editor, sections and interaction renderer\n";

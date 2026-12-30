@@ -5,9 +5,21 @@ use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Session\Session;
 use STG\Component\Stgbuilder\Administrator\Service\Store;
+use STG\Component\Stgbuilder\Administrator\Service\Layout;
+use Joomla\CMS\Uri\Uri;
 class DisplayController extends BaseController{
  protected $default_view='workspace';
  public function display($cachable=false,$urlparams=[]){Store::manage();$this->input->set('view','workspace');return parent::display(false,$urlparams);}
+ public function preview(){
+  $app=Factory::getApplication();$response=[];$code=200;
+  try{
+   Store::manage();if($this->input->getMethod()!=='POST'||!Session::checkToken('post'))throw new \RuntimeException('Token inválido.',403);
+   $p=$this->input->post;Store::article($p->getInt('id',0));
+   $response=['html'=>Layout::render($p->get('layout','','raw'),Uri::root(true),true)];
+  }catch(\Throwable $e){$code=in_array($e->getCode(),[400,403,404,409],true)?(int)$e->getCode():500;$response=['error'=>$code===500?'Vista previa no disponible.':$e->getMessage()];}
+  http_response_code($code);header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');header('X-Content-Type-Options: nosniff');
+  echo json_encode($response,JSON_HEX_TAG|JSON_INVALID_UTF8_SUBSTITUTE);$app->close();
+ }
  public function change(){
   Store::manage();if($this->input->getMethod()!=='POST'||!Session::checkToken('post'))throw new \RuntimeException('Token inválido.',403);
   $p=$this->input->post;$id=$p->getInt('id',0);$action=$p->getCmd('operation','');$app=Factory::getApplication();
