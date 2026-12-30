@@ -1,6 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="template" client="site" method="upgrade" version="5.0">
-<name>stginstitucional</name><version>0.3.0</version><author>STG</author><description>Plantilla institucional independiente</description>
+<name>stginstitucional</name><version>0.4.0</version><author>STG</author><description>Plantilla institucional independiente</description>
 <files><filename>index.php</filename><filename>templateDetails.xml</filename><folder>html</folder><folder>css</folder></files>
 <positions><position>top</position><position>menu</position><position>breadcrumbs</position><position>above-content</position><position>below-content</position><position>footer</position></positions>
+<config><fields name="params"><fieldset name="basic" label="Identidad y diseño STG">
+<field name="stg_brand" type="text" label="Nombre institucional" default="Secretaría Técnica de Igualdad de Género y No Discriminación"/>
+<field name="stg_logo" type="text" label="Ruta de logo local (images/...)"/>
+<field name="stg_accent" type="color" label="Color principal" default="#573751"/>
+<field name="stg_on_accent" type="color" label="Texto sobre color principal" default="#ffffff"/>
+<field name="stg_ink" type="color" label="Texto general" default="#28232b"/>
+<field name="stg_paper" type="color" label="Fondo general" default="#ffffff"/>
+<field name="stg_soft" type="color" label="Fondo suave" default="#f3eef4"/>
+<field name="stg_header" type="color" label="Fondo cabecera" default="#ffffff"/>
+<field name="stg_header_text" type="color" label="Texto cabecera" default="#573751"/>
+<field name="stg_footer" type="color" label="Fondo pie" default="#f3eef4"/>
+<field name="stg_footer_text" type="color" label="Texto pie" default="#28232b"/>
+<field name="stg_footer_note" type="text" label="Texto del pie"/>
+<field name="stg_font" type="list" label="Tipografía de texto" default="system"><option value="system">Sistema</option><option value="serif">Georgia</option><option value="humanist">Trebuchet</option><option value="sans">Arial</option></field>
+<field name="stg_heading_font" type="list" label="Tipografía de títulos" default="system"><option value="system">Sistema</option><option value="serif">Georgia</option><option value="humanist">Trebuchet</option><option value="sans">Arial</option></field>
+<field name="stg_base_size" type="list" label="Tamaño base" default="16"><option value="14">14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option></field>
+<field name="stg_width" type="list" label="Ancho máximo" default="1360"><option value="1024">1024 px</option><option value="1200">1200 px</option><option value="1360">1360 px</option><option value="1600">1600 px</option><option value="1920">1920 px</option></field>
+<field name="stg_radius" type="list" label="Redondeo" default="8"><option value="0">0</option><option value="4">4 px</option><option value="8">8 px</option><option value="16">16 px</option><option value="24">24 px</option></field>
+<field name="stg_section_gap" type="list" label="Separación de secciones" default="16"><option value="0">0</option><option value="8">8 px</option><option value="16">16 px</option><option value="24">24 px</option><option value="40">40 px</option></field>
+<field name="stg_header_layout" type="list" label="Cabecera" default="inline"><option value="inline">Horizontal</option><option value="stacked">Apilada</option><option value="centered">Centrada</option></field>
+<field name="stg_sticky" type="list" label="Cabecera fija" default="no"><option value="no">No</option><option value="yes">Sí</option></field>
+<field name="stg_nav" type="list" label="Alineación menú" default="left"><option value="left">Izquierda</option><option value="center">Centro</option><option value="right">Derecha</option></field>
+</fieldset></fields></config>
 </extension>

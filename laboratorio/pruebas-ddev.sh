@@ -12,4 +12,4 @@ trap 'docker exec "$container" rm -rf -- "$temp"' EXIT
 docker cp "$repo/component" "$container:$temp/"
 docker cp "$repo/template" "$container:$temp/"
 docker cp "$repo/tests" "$container:$temp/"
-docker exec "$container" sh -c 'find "$1/component" "$1/template" -name "*.php" -print0 | xargs -0 -n1 php -l && php "$1/tests/layout.php" && node --check "$1/component/media/js/workspace.js" && node --check "$1/component/media/js/runtime.js"' sh "$temp"
+docker exec "$container" sh -c 'find "$1/component" "$1/template" -name "*.php" -print0 | xargs -0 -n1 php -l && php "$1/tests/layout.php" && node --check "$1/component/media/js/workspace.js" && node --check "$1/component/media/js/runtime.js" && node --check "$1/component/media/js/studio.js" && node --check "$1/component/media/js/theme.js"' sh "$temp"

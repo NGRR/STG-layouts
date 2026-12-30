@@ -2,7 +2,7 @@
 
 Editor de composiciones y plantilla independiente para Joomla 5.4. Versión de laboratorio con código propio y datos sintéticos.
 
-[Paquete 0.3.0-alpha y registro de pruebas](registros/0.3.0-alpha/) · [Descargar ZIP](registros/0.3.0-alpha/pkg_stgbuilder-0.3.0-alpha.zip) · [Versión anterior](registros/0.2.0-beta/)
+[Paquete 0.4.0-alpha y registro de pruebas](registros/0.4.0-alpha/) · [Descargar ZIP](registros/0.4.0-alpha/pkg_stgbuilder-0.4.0-alpha.zip) · [Versiones anteriores](registros/)
 
 ## Joomla en el navegador
 
@@ -10,11 +10,16 @@ En la rama dev/joomla-lab, usar Code → Codespaces → Create codespace. La con
 
 Desde Puertos abrir 8080 y añadir /administrator/ a la URL. Usuario editorlab. Consultar la clave aleatoria únicamente en la terminal del contenedor con `cat /root/stg-password`. No compartir la clave ni la URL con tokens. Crear un artículo y seguir el registro de pruebas. Si el proxy interfiere con HTTPS o redirecciones, comprobar encabezados y configurar el proxy de confianza sólo dentro del laboratorio. Servidor PHP de desarrollo, sin reescritura Apache. El sitio y la base se descartan al reconstruir el contenedor. Exportar antes los diseños de prueba. No activar visibilidad pública.
 
+## STG Studio
+El componente abre el escritorio de diseño a pantalla completa. La sección Plantilla edita parámetros del estilo nativo stginstitucional seleccionado, sin cambiar sus asignaciones. Páginas administra diseños de artículos. Los menús y módulos enlazan a la administración nativa de Joomla mientras se implementan los constructores de regiones y plantillas por contexto.
+Ejecutar `python3 migration/batch.py ARCHIVO` para simular la conversión de un respaldo propio con content.json; `--output DIRECTORIO_PRIVADO_NUEVO` produce borradores y advertencias localmente. Nunca almacenar ese directorio en el repositorio público.
+Consultar [matriz funcional](docs/alcance-studio.md) antes de promover una versión.
+
 ## Alcance
 
-Dieciséis bloques de texto plano, título, portada, cita, acordeón, separador, tarjetas, imagen local, enlace, documento, gráfico de barras tabla, pestañas, diapositivas de texto, botón y espacio. Secciones de hasta tres columnas, reordenación, duplicado, deshacer/rehacer en memoria, vista previa responsive del renderizador PHP, inspector contextual, importación/exportación JSON, historial de revisiones y publicación independiente por artículo. No hay carga de scripts desde diseños ni API pública de personalización. Cada bloque se procesa en PHP mediante reglas fijas y escape de salida.
+Veintidós bloques de texto plano, título, portada, cita, acordeón, separador, tarjetas, imagen local, enlace, documento, gráfico de barras tabla, pestañas, diapositivas, botón, espacio, cuadrícula, galería, noticias, lista, video y acordeón múltiple. Secciones de hasta tres columnas, reordenación, duplicado, deshacer/rehacer en memoria, vista previa responsive del renderizador PHP, inspector contextual, importación/exportación JSON, historial de revisiones y publicación independiente por artículo. No hay carga de scripts desde diseños ni API pública de personalización. Cada bloque se procesa en PHP mediante reglas fijas y escape de salida.
 
-El formato instalable conserva el contrato version 1 del alfa STG Builder. El prototipo de investigación schemaVersion del Hito 0 usa una estructura distinta. No intercambiar formatos. El inventario offline `python3 migration/inventory.py ARCHIVO` cuenta estructuras JSON directas o incrustadas en comentarios HTML sin mostrar valores. El conversor experimental en migration/convert.py procesa exportaciones propias offline y requiere revisar su informe. No convierte automáticamente un sitio completo. No se incluyen aún consultas dinámicas de colecciones, composición global de archivos de categoría, estilos avanzados, formularios integrados ni equivalencia completa con constructores comerciales.
+El formato instalable conserva el contrato version 1 del alfa STG Builder. El prototipo de investigación schemaVersion del Hito 0 usa una estructura distinta. No intercambiar formatos. El inventario offline `python3 migration/inventory.py ARCHIVO` cuenta estructuras JSON directas o incrustadas en comentarios HTML sin mostrar valores. El conversor experimental en migration/convert.py procesa exportaciones propias offline y requiere revisar su informe. No convierte automáticamente un sitio completo. Se incluye una fuente limitada de artículos públicos por categoría; no se incluyen aún fuentes dinámicas generales, composición global de archivos de categoría, estilos avanzados, formularios integrados ni equivalencia completa con constructores comerciales.
 
 ## Desarrollo
 

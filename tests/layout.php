@@ -42,3 +42,23 @@ check(str_contains(Layout::render($encoded),'stgb-stack-tablet'),'responsive cla
 $design['sections'][0]['spacing']='evil"><script>';
 try{Layout::decode(json_encode($design));throw new \Exception('Aceptó estilo inválido');}catch(\RuntimeException $e){check($e->getCode()===400,'style rejection');}
 echo "OK extended editor, sections and interaction renderer\n";
+require __DIR__.'/../component/administrator/src/Service/Theme.php';
+use STG\Component\Stgbuilder\Administrator\Service\Theme;
+$theme=Theme::normalize(['accent'=>'#223344','header_layout'=>'centered','width'=>'1600'],true);
+check(str_contains(Theme::css($theme),'--stg-accent:#223344;'),'global theme token');
+check(str_contains(Theme::classes($theme),'stg-header-centered'),'header class');
+check(Theme::fromParams(['stg_brand'=>'Ensayo'])['brand']==='Ensayo','native style params');
+check(str_contains(Theme::brand(Theme::normalize(['brand'=>'<script>']),'/'),'&lt;script&gt;'),'theme brand escaping');
+foreach([['accent'=>'red;display:none'],['logo'=>'https://example.org/logo.png'],['width'=>'1;background:red'],['unknown'=>'x']] as $bad){try{Theme::normalize($bad,true);throw new \Exception('Invalid theme accepted');}catch(\RuntimeException $e){check($e->getCode()===400,'theme rejection');}}
+$grid=['type'=>'grid','text'=>'Galería','design'=>['align'=>'center','motion'=>'rise'],'items'=>[['label'=>'Imagen','value'=>'Descripción','image'=>'images/foto.jpg','alt'=>'<x>','link'=>'/info']]];
+$gridHtml=Layout::render(make($grid),'/sub');
+check(str_contains($gridHtml,'stgb-d-align-center')&&str_contains($gridHtml,'/sub/images/foto.jpg')&&str_contains($gridHtml,'href="/info"'),'grid design and media');
+rejects(['type'=>'grid','items'=>[['label'=>'A','value'=>'B','link'=>'javascript:alert(1)']]]);
+rejects(['type'=>'text','design'=>['skin'=>'evil']]);
+rejects(['type'=>'news','source'=>['category'=>1,'limit'=>100,'order'=>'recent']]);
+$news=make(['type'=>'news','source'=>['category'=>1,'limit'=>3,'order'=>'recent']]);
+check(str_contains(Layout::render($news,'/',false,fn($src)=>[['label'=>'Artículo','value'=>'Publicación','link'=>'index.php?id=1']]),'Artículo'),'dynamic source adapter');
+check(str_contains(Layout::render(make(['type'=>'video','url'=>'images/video.mp4'])),'<video'),'local video');
+check(!str_contains(Layout::render(make(['type'=>'video','url'=>'https://example.org/video'])),'<iframe'),'external media no embed');
+check(str_contains(Layout::render(make(['type'=>'accordions','items'=>[['label'=>'A','value'=>'B']]])),'<details>'),'multiple accordion');
+echo "OK native theme, image collections, validated style controls, source adapter and local video\n";

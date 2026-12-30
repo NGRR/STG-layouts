@@ -2,6 +2,13 @@
 (() => {
  let sequence=0;
  function mount(root) {
+  const win=root.defaultView||window;
+  const nodes=[...root.querySelectorAll('.stgb-d-motion-fade,.stgb-d-motion-rise,.stgb-d-motion-zoom')];
+  if(nodes.length&&win.IntersectionObserver&&!win.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const observer=new win.IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('stgb-visible');observer.unobserve(entry.target)}}},{threshold:.12});
+   for(const node of nodes)observer.observe(node);
+  }
+
   for(const box of root.querySelectorAll('[data-stgb-interactive]')){
    if(box.dataset.stgbReady)continue;
    box.dataset.stgbReady='1';

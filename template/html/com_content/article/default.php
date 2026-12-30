@@ -4,6 +4,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
 use STG\Component\Stgbuilder\Administrator\Service\Layout;
+use STG\Component\Stgbuilder\Administrator\Service\ContentSource;
 $html=null;
 try{
  $a=$this->item;
@@ -14,7 +15,8 @@ try{
   $json=$db->setQuery('SELECT published FROM '.$db->quoteName('#__stgbuilder_layouts').' WHERE article_id='.(int)$a->id)->loadResult();
   if(is_string($json)&&$json!==''){
    require_once JPATH_ADMINISTRATOR.'/components/com_stgbuilder/src/Service/Layout.php';
-   $html=Layout::render($json,Uri::root(true));
+   require_once JPATH_ADMINISTRATOR.'/components/com_stgbuilder/src/Service/ContentSource.php';
+   $html=Layout::render($json,Uri::root(true),false,ContentSource::articles(...));
   }
  }
 }catch(\Throwable $e){error_log('STG template: composition unavailable '.get_class($e));}
