@@ -7,7 +7,7 @@ use STG\Component\Stgbuilder\Administrator\Service\Theme;
 $e=Layout::esc(...);$id=(int)($this->row['id']??0);$v=$this->values;
 $groups=[
  'Identidad'=>['brand'=>'Nombre institucional','logo'=>'Logo local (images/...)','footer_note'=>'Texto del pie'],
- 'Paleta'=>['accent'=>'Principal','on_accent'=>'Texto sobre principal','ink'=>'Texto','paper'=>'Fondo','soft'=>'Fondo suave'],
+ 'Paleta'=>['accent'=>'Principal','on_accent'=>'Texto sobre principal','secondary'=>'Secundario','on_secondary'=>'Texto sobre secundario','ink'=>'Texto','paper'=>'Fondo','soft'=>'Fondo suave'],
  'Tipografía y espacio'=>['font'=>'Texto','heading_font'=>'Títulos','base_size'=>'Tamaño de texto','width'=>'Ancho máximo','radius'=>'Redondeo','section_gap'=>'Separación de secciones'],
  'Cabecera y navegación'=>['header'=>'Fondo','header_text'=>'Texto','header_layout'=>'Composición','nav'=>'Alineación del menú','sticky'=>'Cabecera fija'],
  'Pie de página'=>['footer'=>'Fondo','footer_text'=>'Texto']
@@ -16,7 +16,7 @@ $groups=[
 <div class="stgb-admin stgb-studio stgb-theme-studio" data-stgb-studio>
 <header class="stgb-studio-top">
  <a class="stgb-brandmark" href="index.php?option=com_stgbuilder">STG<span>studio</span></a>
- <nav class="stgb-area-nav"><a href="index.php?option=com_stgbuilder">Páginas</a><a aria-current="page" href="index.php?option=com_stgbuilder&amp;view=theme">Plantilla</a><a href="index.php?option=com_menus&amp;view=menus">Menús</a><a href="index.php?option=com_modules&amp;view=modules">Módulos</a></nav>
+ <nav class="stgb-area-nav"><a href="index.php?option=com_stgbuilder">Páginas</a><a aria-current="page" href="index.php?option=com_stgbuilder&amp;view=theme">Plantilla</a><?php if(\Joomla\CMS\Factory::getApplication()->getIdentity()->authorise('core.admin','com_stgbuilder')): ?><a href="index.php?option=com_stgbuilder&amp;view=migration">Migración</a><?php endif ?><a href="index.php?option=com_menus&amp;view=menus">Menús</a><a href="index.php?option=com_modules&amp;view=modules">Módulos</a></nav>
  <div class="stgb-studio-end"><a class="stgb-exit" href="index.php?option=com_templates&amp;view=styles&amp;client_id=0">Estilos Joomla ↗</a><a class="stgb-exit" href="index.php">Salir al administrador</a></div>
 </header>
 <?php if(!$id): ?><div class="stgb-empty"><h1>Plantilla no instalada</h1><p>Instala el paquete STG y crea un estilo de stginstitucional desde Joomla.</p></div>

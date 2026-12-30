@@ -11,7 +11,7 @@ final class Store {
   self::manage();$u=self::user();$db=self::db();$levels=array_map('intval',$u->getAuthorisedViewLevels());
   if($id<1||!$levels||!$u->authorise('core.edit','com_stgbuilder')||!$u->authorise('core.edit','com_content.article.'.$id))throw new \RuntimeException('No tienes permiso para editar este artículo.',403);
   if($publish&&(!$u->authorise('core.edit.state','com_stgbuilder')||!$u->authorise('core.edit.state','com_content.article.'.$id)))throw new \RuntimeException('No tienes permiso de publicación.',403);
-  $sql='SELECT a.id,a.title,a.state,a.checked_out,a.catid FROM '.$db->quoteName('#__content').' a JOIN '.$db->quoteName('#__categories').' c ON c.id=a.catid WHERE a.id='.$id.' AND a.state IN (0,1,2) AND a.access IN ('.implode(',',$levels).') AND c.access IN ('.implode(',',$levels).')';
+  $sql='SELECT a.id,a.title,a.alias,a.state,a.checked_out,a.catid FROM '.$db->quoteName('#__content').' a JOIN '.$db->quoteName('#__categories').' c ON c.id=a.catid WHERE a.id='.$id.' AND a.state IN (0,1,2) AND a.access IN ('.implode(',',$levels).') AND c.access IN ('.implode(',',$levels).')';
   $a=$db->setQuery($sql.($lock?' FOR UPDATE':''))->loadAssoc();if(!$a)throw new \RuntimeException('Artículo no disponible.',404);
   if($lock&&(int)$a['checked_out']!==0&&(int)$a['checked_out']!==(int)$u->id)throw new \RuntimeException('El artículo está bloqueado por otra persona. Coordina su liberación en Joomla.',409);
   return $a;
@@ -29,11 +29,12 @@ final class Store {
  public static function history(int $id):array{
   self::article($id);$db=self::db();return $db->setQuery('SELECT revision,action,created,user_id FROM '.$db->quoteName('#__stgbuilder_history').' WHERE article_id='.$id.' ORDER BY revision DESC',0,100)->loadAssocList();
  }
- public static function change(int $id,int $expected,string $action,string $json='',int $previous=0):void{
+ public static function change(int $id,int $expected,string $action,string $json='',int $previous=0,array $identity=[]):void{
   if(!in_array($action,['save','publish','restore','unpublish'],true))throw new \RuntimeException('Operación no válida.',400);
   $db=self::db();$db->transactionStart();
   try{
-   self::article($id,in_array($action,['publish','unpublish'],true),true);
+   $article=self::article($id,in_array($action,['publish','unpublish'],true),true);
+   if($identity&&((int)$article['catid']!==$identity['catid']||$article['alias']!==$identity['alias']))throw new \RuntimeException('La identidad del artículo no coincide.',409);
    $r=self::row($id,true);$v=(int)$r['revision'];if($v!==$expected)throw new \RuntimeException('Otra persona modificó el diseño. Recarga antes de continuar.',409);
    $draft=$r['draft'];$published=$r['published'];
    if($action==='save')$draft=Layout::encode(Layout::decode($json));

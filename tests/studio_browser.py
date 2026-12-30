@@ -32,7 +32,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200);self.send_header('Content-Type',mime);self.end_headers();self.wfile.write(payload)
     def do_POST(self):
         self.rfile.read(int(self.headers.get('Content-Length',0)))
-        html='<div class="stg-preview-shell" style="--stg-accent:#573751"><header class="stg-header"><div class="stg-shell"><span class="stg-brand">Marca de ensayo</span></div></header><main class="stg-shell"><section class="stgb-section stgb-accent" data-stgb-node="0"><div data-stgb-node="0:0"><div data-stgb-node="0:0:0"><h2>Prueba</h2></div></div></section></main></div>'
+        html='<div class="stg-preview-shell" style="--stg-accent:#573751"><header class="stg-header"><div class="stg-shell"><span class="stg-brand">Marca de ensayo</span></div></header><main class="stg-shell"><section class="stgb-section stgb-accent" data-stgb-node="0"><div data-stgb-node="0:0"><div data-stgb-node="0:0:0"><div data-stgb-node="0:0:0:0"><h2>Prueba</h2></div></div></div></section></main></div>'
         b=json.dumps({'html':html}).encode();self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b)
 def main():
     server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -50,7 +50,7 @@ def main():
         page.locator('[data-pane="tree"]').click()
         page.locator('.stgb-tree-row.block button').first.click();page.get_by_role('button',name='Diseño',exact=True).click()
         page.get_by_label('Alineación',exact=True).select_option('center')
-        assert json.loads(page.locator('#stgb-layout').input_value())['sections'][0]['columns'][0][0]['design']['align']=='center'
+        assert json.loads(page.locator('#stgb-layout').input_value())['sections'][0]['rows'][0]['columns'][0][0]['design']['align']=='center'
         page.locator('#stgb-example').click();page.get_by_role('button',name='Añadir',exact=True).first.click()
         assert len(json.loads(page.locator('#stgb-layout').input_value())['sections'])==3
         page.locator('#stgb-undo').click();assert len(json.loads(page.locator('#stgb-layout').input_value())['sections'])==1

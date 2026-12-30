@@ -4,7 +4,7 @@ defined('_JEXEC') or die;
 /** Validated, declarative theme tokens. Shared by Joomla template and studio. */
 final class Theme {
  public const DEFAULTS=[
-  'brand'=>'Secretaría Técnica de Igualdad de Género y No Discriminación','logo'=>'','accent'=>'#573751','on_accent'=>'#ffffff','ink'=>'#28232b','paper'=>'#ffffff','soft'=>'#f3eef4','header'=>'#ffffff','header_text'=>'#573751','footer'=>'#f3eef4','footer_text'=>'#28232b','footer_note'=>'','font'=>'system','heading_font'=>'system','base_size'=>'16','width'=>'1360','radius'=>'8','section_gap'=>'16','header_layout'=>'inline','sticky'=>'no','nav'=>'left'
+  'brand'=>'Secretaría Técnica de Igualdad de Género y No Discriminación','logo'=>'','accent'=>'#573751','on_accent'=>'#ffffff','secondary'=>'#40313f','on_secondary'=>'#ffffff','ink'=>'#28232b','paper'=>'#ffffff','soft'=>'#f3eef4','header'=>'#ffffff','header_text'=>'#573751','footer'=>'#f3eef4','footer_text'=>'#28232b','footer_note'=>'','font'=>'system','heading_font'=>'system','base_size'=>'16','width'=>'1360','radius'=>'8','section_gap'=>'16','header_layout'=>'inline','sticky'=>'no','nav'=>'left'
  ];
  public const CHOICES=[
   'font'=>['system'=>'Sistema','serif'=>'Georgia','humanist'=>'Trebuchet','sans'=>'Arial'],
@@ -17,7 +17,7 @@ final class Theme {
   'sticky'=>['no'=>'Normal','yes'=>'Fija al desplazar'],
   'nav'=>['left'=>'Izquierda','center'=>'Centro','right'=>'Derecha']
  ];
- public const COLORS=['accent','on_accent','ink','paper','soft','header','header_text','footer','footer_text'];
+ public const COLORS=['accent','on_accent','secondary','on_secondary','ink','paper','soft','header','header_text','footer','footer_text'];
  public static function normalize(array $values,bool $strict=false):array {
   $out=self::DEFAULTS;
   if($strict&&array_diff(array_keys($values),array_keys($out)))throw new \RuntimeException('Propiedad de plantilla no reconocida.',400);

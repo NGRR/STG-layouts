@@ -2,6 +2,7 @@
 
 | Versión | Estado | Instalador | Guía y comprobación |
 |---|---|---|---|
+| 0.5.0-alpha | Candidato de laboratorio: propiedades y migración por lote | [ZIP para Joomla](0.5.0-alpha/pkg_stgbuilder-0.5.0-alpha.zip) | [Instrucciones](0.5.0-alpha/README.md) · [SHA-256](0.5.0-alpha/SHA256SUMS) |
 | 0.4.2-alpha | Corrección de apertura de Plantilla sin ID | [ZIP para Joomla](0.4.2-alpha/pkg_stgbuilder-0.4.2-alpha.zip) | [Instrucciones](0.4.2-alpha/README.md) · [SHA-256](0.4.2-alpha/SHA256SUMS) |
 | 0.4.1-alpha | Corrección de regresión, validación de laboratorio | [ZIP para Joomla](0.4.1-alpha/pkg_stgbuilder-0.4.1-alpha.zip) | [Instrucciones](0.4.1-alpha/README.md) · [SHA-256](0.4.1-alpha/SHA256SUMS) |
 | 0.4.0-alpha | Candidato fallido, no instalar | [ZIP para Joomla](0.4.0-alpha/pkg_stgbuilder-0.4.0-alpha.zip) | [Instrucciones](0.4.0-alpha/README.md) · [SHA-256](0.4.0-alpha/SHA256SUMS) |

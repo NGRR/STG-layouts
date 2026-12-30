@@ -17,21 +17,21 @@ Criterios de aceptación, previos a activar STG como plantilla predeterminada:
 5. Ejecutar el cambio en una VM de prueba aislada, con copia de archivos, base y snapshot verificados; sin modificar producción. Probar la reversión a la plantilla anterior y el retorno de su contenido. No reactivar software comprometido como procedimiento automático de recuperación.
 6. Promover sólo tras validación técnica y visual humana y autorización de Seguridad/Operaciones. El reemplazo final debe poder efectuarse como un cambio de plantilla controlado, sin rediseñar manualmente cada página.
 
-Estado actual: 0.4.x es un prototipo de laboratorio. La fidelidad integral de la web STG está **pendiente**, y la conversión offline es parcial. No debe asignarse como plantilla predeterminada en producción.
+Estado actual: 0.5.x es un prototipo de laboratorio. La fidelidad integral de la web STG está **pendiente**, y la conversión offline es parcial. No debe asignarse como plantilla predeterminada en producción.
 
-| Área | Criterio de aceptación | Estado 0.4 |
+| Área | Criterio de aceptación | Estado 0.5 |
 |---|---|---|
 | Aplicación de diseño | Aprovechar todo el viewport, navegar entre proyectos, distinguir cambios de contenido y de estilo | Escritorio, páginas y estilos implementados; edición integrada desde artículo pendiente |
-| Estilo del sitio | Tokens globales, tipografía, color, espacio, botones, variantes, identidad, estilos por asignación | Tokens básicos nativos; biblioteca y componentes más avanzados pendientes |
+| Estilo del sitio | Tokens globales, tipografía, color, espacio, botones, variantes, identidad, estilos por asignación | Tokens básicos nativos, color secundario y propiedades comunes; biblioteca y componentes más avanzados pendientes |
 | Regiones persistentes | Diseñar cabecera, pie, navegación, submenús, zonas de módulos y versiones móviles visualmente | Cabecera y pie configurables parcialmente; menú/módulo nativo, falta composición completa |
 | Plantillas por contexto | Asignar diseños por categoría, tipo de vista, página de búsqueda, error, idioma; evaluar precedencia y condiciones | Pendiente; motor por artículo implementado |
-| Editor estructural | Secciones con varias filas, columnas de anchura variable por breakpoint, bloques anidados, orden y reutilización | Secciones y columnas con proporciones, elementos, historial y presets; filas múltiples y anidación pendientes |
-| Catálogo de elementos | Texto enriquecido sanitizado, medios, botones, paneles, colecciones, acordeones, pestañas, galerías, video, mapas, iconos, tablas, gráficos, formularios y módulos | 22 tipos, sin equivalencia semántica completa; HTML enriquecido y módulos pendientes |
+| Editor estructural | Secciones con varias filas, columnas de anchura variable por breakpoint, bloques anidados, orden y reutilización | Secciones, filas múltiples, hasta seis columnas, anchos y propiedades responsive; anidación profunda y proporciones fijas pendientes |
+| Catálogo de elementos | Texto enriquecido sanitizado, medios, botones, paneles, colecciones, acordeones, pestañas, galerías, video, mapas, iconos, tablas, gráficos, formularios y módulos | 24 tipos, HTML editorial sanitizado y módulo por ID limitado a módulos Joomla permitidos; sin equivalencia semántica completa |
 | Biblioteca | Guardar y compartir diseños, secciones y presets; exportar/importar formatos versionados | Presets iniciales y JSON; biblioteca persistente pendiente |
 | Datos Joomla | Fuentes de artículos, categorías, etiquetas, campos, autores, fechas, relaciones y repetición de diseños; ACL | Listado público limitado por categoría; demás fuentes pendientes |
 | Multimedia | Selección y carga autorizada, recorte, texto alternativo, lightbox, slideset, galerías, video | Rutas locales, enlaces al gestor Joomla, video local y elementos de imagen; carga integrada y lightbox pendientes |
 | Interacciones | Animaciones, sticky, filtros, scroll, transiciones, efectos de fondo, navegación móvil | Animaciones básicas, cabecera sticky, pestañas y slides; resto pendiente |
-| Migración | Detectar e inventariar layouts, convertir sin perder datos, informar diferencias, conservar original, probar equivalencia visual y funcional | Inventario y conversión parcial offline; remapeo dinámico, módulo Widgetkit y migración por lote a Joomla pendientes |
+| Migración | Detectar e inventariar layouts, convertir sin perder datos, informar diferencias, conservar original, probar equivalencia visual y funcional | Inventario, conversión offline y preflight/staging por lote sin publicación; remapeo dinámico, Widgetkit y verificación real pendientes |
 | Calidad | WCAG, responsive real, rendimiento, ACL/CSRF, validación, auditoría, recuperación, regresiones | Controles y pruebas iniciales; no certificado |
 | Extensibilidad | API de elementos y fuentes, traducciones y actualizaciones reproducibles | Pendiente |
 

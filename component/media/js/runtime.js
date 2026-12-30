@@ -2,8 +2,16 @@
 (() => {
  let sequence=0;
  function mount(root) {
+  for(const el of root.querySelectorAll('[data-stgb-open],[data-stgb-close]')){
+   if(el.dataset.stgbDialogBound)continue;el.dataset.stgbDialogBound='1';
+   el.addEventListener('click',e=>{
+    if(el.hasAttribute('data-stgb-close')){const dialog=el.closest('dialog');if(dialog?.open){e.preventDefault();dialog.close()}return}
+    const dialog=root.getElementById(el.dataset.stgbOpen);if(dialog?.tagName==='DIALOG'&&dialog.hasAttribute('data-stgb-dialog')){e.preventDefault();if(!dialog.open)dialog.showModal()}
+   });
+  }
+
   const win=root.defaultView||window;
-  const nodes=[...root.querySelectorAll('.stgb-d-motion-fade,.stgb-d-motion-rise,.stgb-d-motion-zoom')];
+  const nodes=[...root.querySelectorAll('.stgb-d-motion-fade,.stgb-d-motion-rise,.stgb-d-motion-zoom,.stgb-motion-fade,.stgb-motion-rise,.stgb-motion-zoom,.stgb-motion-left,.stgb-motion-right')];
   if(nodes.length&&win.IntersectionObserver&&!win.matchMedia('(prefers-reduced-motion: reduce)').matches){
    const observer=new win.IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('stgb-visible');observer.unobserve(entry.target)}}},{threshold:.12});
    for(const node of nodes)observer.observe(node);

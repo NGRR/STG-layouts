@@ -10,9 +10,10 @@ use Joomla\CMS\Uri\Uri;
 use STG\Component\Stgbuilder\Administrator\Service\Theme;
 use STG\Component\Stgbuilder\Administrator\Service\ContentSource;
 use STG\Component\Stgbuilder\Administrator\Service\TemplateStyle;
+use STG\Component\Stgbuilder\Administrator\Service\Migration;
 class DisplayController extends BaseController{
  protected $default_view='workspace';
- public function display($cachable=false,$urlparams=[]){Store::manage();$this->input->set('view',$this->input->getCmd('view')==='theme'?'theme':'workspace');return parent::display(false,$urlparams);}
+ public function display($cachable=false,$urlparams=[]){Store::manage();$view=$this->input->getCmd('view');$this->input->set('view',in_array($view,['theme','migration'],true)?$view:'workspace');return parent::display(false,$urlparams);}
  public function preview(){
   $app=Factory::getApplication();$response=[];$code=200;
   try{
@@ -41,6 +42,17 @@ class DisplayController extends BaseController{
   try{TemplateStyle::save($id,$p->getString('revision'),$p->get('theme',[],'array'));$app->enqueueMessage('Estilo de plantilla guardado.','message');}
   catch(\Throwable $e){$app->enqueueMessage(in_array($e->getCode(),[400,403,404,409],true)?$e->getMessage():'No se pudo guardar el estilo.','error');}
   $this->setRedirect('index.php?option=com_stgbuilder&view=theme&style_id='.$id);
+ }
+ public function migrationPreview(){ $this->migration(false); }
+ public function migrationStage(){ $this->migration(true); }
+ private function migration(bool $stage):void{
+  $app=Factory::getApplication();$code=200;
+  try{Migration::access();if($this->input->getMethod()!=='POST'||!Session::checkToken('post'))throw new \RuntimeException('Token inválido.',403);
+   $raw=$this->input->post->get('bundle','','raw');$entries=Migration::entries($raw);$hash=hash('sha256',$raw);$session=$app->getSession();
+   if($stage){if(!hash_equals((string)$session->get('stgb_migration_sha',''),$hash))throw new \RuntimeException('Comprueba nuevamente este mismo bundle.',409);$session->set('stgb_migration_sha','');}
+   $response=Migration::inspect($entries,$stage);if(!$stage)$session->set('stgb_migration_sha',$hash);
+  }catch(\Throwable $e){$code=in_array($e->getCode(),[400,403,404,409],true)?(int)$e->getCode():500;$response=['error'=>$code===500?'Migración no confirmada.':$e->getMessage()];}
+  http_response_code($code);header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');header('X-Content-Type-Options: nosniff');echo json_encode($response,JSON_HEX_TAG|JSON_INVALID_UTF8_SUBSTITUTE);$app->close();
  }
  public function saveDraft(){
   $app=Factory::getApplication();$code=200;

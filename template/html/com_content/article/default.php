@@ -5,6 +5,7 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
 use STG\Component\Stgbuilder\Administrator\Service\Layout;
 use STG\Component\Stgbuilder\Administrator\Service\ContentSource;
+use STG\Component\Stgbuilder\Administrator\Service\ModuleBridge;
 $html=null;
 try{
  $a=$this->item;
@@ -16,7 +17,8 @@ try{
   if(is_string($json)&&$json!==''){
    require_once JPATH_ADMINISTRATOR.'/components/com_stgbuilder/src/Service/Layout.php';
    require_once JPATH_ADMINISTRATOR.'/components/com_stgbuilder/src/Service/ContentSource.php';
-   $html=Layout::render($json,Uri::root(true),false,ContentSource::articles(...));
+   require_once JPATH_ADMINISTRATOR.'/components/com_stgbuilder/src/Service/ModuleBridge.php';
+   $html=Layout::render($json,Uri::root(true),false,ContentSource::articles(...),ModuleBridge::render(...));
   }
  }
 }catch(\Throwable $e){error_log('STG template: composition unavailable '.get_class($e));}

@@ -63,4 +63,26 @@ check(!str_contains(Layout::render(make(['type'=>'video','url'=>'https://example
 check(str_contains(Layout::render(make(['type'=>'accordions','items'=>[['label'=>'A','value'=>'B']]])),'<details>'),'multiple accordion');
 echo "OK native theme, image collections, validated style controls, source adapter and local video\n";
 
+$rich='<table><tr><td>Dato</td></tr></table><script>bad()</script><img src="images/foto.jpg" onerror="bad()"><a href="javascript:bad()">Enlace</a><a href="#details" uk-toggle>Ver</a><div id="details" uk-modal><p>Detalles</p><button uk-close></button></div>';
+$modern=['version'=>1,'sections'=>[['style'=>'secondary','padding_bottom'=>'none','rows'=>[
+ ['columns'=>[[['type'=>'heading','text'=>'Título','design'=>['heading_tag'=>'h1','heading_style'=>'h3','margin_top'=>'none']]], [['type'=>'richtext','html'=>$rich]], [['type'=>'module','module_id'=>42]], []], 'spans'=>[3,3,3,3],'gap'=>'none','row_gap'=>'large'],
+ ['columns'=>[[],[],[],[],[],[]]]
+]]]];
+$html=Layout::render(Layout::encode($modern),'/sub',true,null,fn($id,$root)=>'<p>Modulo '.$id.'</p>');
+check(str_contains($html,'<h1>Título</h1>')&&str_contains($html,'stgb-d-heading_style-h3'),'semantic heading and visual style');
+check(str_contains($html,'data-stgb-node="0:0:0:0"')&&str_contains($html,'stgb-cols-6'),'multiple rows and six columns');
+check(str_contains($html,'stgb-row-gap-none')&&str_contains($html,'stgb-padding_bottom-none'),'row and section props');
+check(str_contains($html,'<table>')&&str_contains($html,'/sub/images/foto.jpg'),'sanitized editorial markup and local image');
+check(!str_contains($html,'bad()')&&!str_contains($html,'onerror')&&!str_contains($html,'javascript:'),'active HTML rejected');
+check(str_contains($html,'data-stgb-dialog')&&str_contains($html,'data-stgb-open="stgr-0-0-1-0-details"'),'scoped dialog');
+check(str_contains($html,'Modulo 42'),'module bridge callback');
+rejects(['type'=>'heading','design'=>['heading_tag'=>'script']]);
+require __DIR__.'/../component/administrator/src/Service/Migration.php';
+use STG\Component\Stgbuilder\Administrator\Service\Migration;
+$entry=['article_id'=>42,'catid'=>3,'alias'=>'ensayo','layout'=>$modern,'warnings'=>1];
+$bundle=['schema'=>'stg-migration-1','entries'=>[$entry,array_replace($entry,['article_id'=>43,'layout'=>['version'=>999]])]];
+$entries=Migration::entries(Layout::encode($bundle));
+check(count($entries)===2&&$entries[0]['invalid']===''&&$entries[1]['invalid']!=='','migration isolates invalid layouts');
+try{Migration::entries(Layout::encode(['schema'=>'stg-migration-1','entries'=>[$entry,$entry]]));throw new \Exception('duplicate identity accepted');}catch(\RuntimeException $e){check($e->getCode()===400,'duplicate identity rejection');}
+echo "OK enhanced properties, safe rich text, scoped modal, module callback and migration preflight\n";
 require __DIR__.'/theme_route.php';

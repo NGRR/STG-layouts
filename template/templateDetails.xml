@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="template" client="site" method="upgrade" version="5.0">
-<name>stginstitucional</name><version>0.4.2</version><author>STG</author><description>Plantilla institucional independiente</description>
+<name>stginstitucional</name><version>0.5.0</version><author>STG</author><description>Plantilla institucional independiente</description>
 <files><filename>index.php</filename><filename>templateDetails.xml</filename><folder>html</folder><folder>css</folder></files>
 <positions><position>top</position><position>menu</position><position>breadcrumbs</position><position>above-content</position><position>below-content</position><position>footer</position></positions>
 <config><fields name="params"><fieldset name="basic" label="Identidad y diseño STG">
@@ -8,6 +8,8 @@
 <field name="stg_logo" type="text" label="Ruta de logo local (images/...)"/>
 <field name="stg_accent" type="color" label="Color principal" default="#573751"/>
 <field name="stg_on_accent" type="color" label="Texto sobre color principal" default="#ffffff"/>
+<field name="stg_secondary" type="color" label="Color secundario" default="#40313f"/>
+<field name="stg_on_secondary" type="color" label="Texto sobre secundario" default="#ffffff"/>
 <field name="stg_ink" type="color" label="Texto general" default="#28232b"/>
 <field name="stg_paper" type="color" label="Fondo general" default="#ffffff"/>
 <field name="stg_soft" type="color" label="Fondo suave" default="#f3eef4"/>
