@@ -2,6 +2,23 @@
 
 Objetivo: sustituir la dependencia del constructor comercial en Joomla para los flujos de la STG, mediante motor, interfaz y estilos propios. Referencias funcionales públicas: https://yootheme.com/features y https://yootheme.com/docs/joomla ; no copiar su interfaz, software ni activos.
 
+## Objetivo central: sustitución transparente de la plantilla activa
+
+El producto se considerará apto para sustituir YOOtheme en el sitio STG cuando una instalación y migración controladas, seguidas de la asignación del estilo STG, mantengan la experiencia institucional aprobada: estructura visual, contenidos, rutas, menús, módulos, fuentes dinámicas, interacciones, comportamiento móvil y funcionamiento editorial sin depender del constructor anterior. La interfaz de administración será propia; la referencia de fidelidad es el sitio institucional autorizado, no la interfaz comercial.
+
+**No se considera cumplido por instalar el ZIP, ni por poder abrir el editor, ni por convertir un JSON parcialmente.** El cambio debe ser reversible y conservar los datos originales.
+
+Criterios de aceptación, previos a activar STG como plantilla predeterminada:
+
+1. Inventariar todos los estilos, asignaciones de menú, módulos, posiciones, rutas, layouts de artículos y plantillas de contexto. Cada dependencia debe quedar migrada, reemplazada o documentada como exclusión aprobada.
+2. Convertir y validar el universo de composiciones; ninguna advertencia no resuelta que afecte una ruta activa. Mantener identificadores, publicación, acceso, campos, relaciones y URLs, sin editar destructivamente el contenido original.
+3. Comparar capturas de referencia institucional y del clon migrado en escritorio, tableta y móvil. Revisar jerarquía, textos, colores, tamaños, imágenes, espaciados, menús, cabecera, pie, grids y comportamiento responsive. Las diferencias pertinentes requieren aprobación explícita, no se ocultan con un porcentaje global.
+4. Comprobar las rutas públicas y de acceso restringido, búsquedas, formularios, noticias, galerías, video, contenido dinámico, calendarios, menús, módulos, errores y redirecciones. Validar ACL, seguridad, accesibilidad y rendimiento.
+5. Ejecutar el cambio en una VM de prueba aislada, con copia de archivos, base y snapshot verificados; sin modificar producción. Probar la reversión a la plantilla anterior y el retorno de su contenido. No reactivar software comprometido como procedimiento automático de recuperación.
+6. Promover sólo tras validación técnica y visual humana y autorización de Seguridad/Operaciones. El reemplazo final debe poder efectuarse como un cambio de plantilla controlado, sin rediseñar manualmente cada página.
+
+Estado actual: 0.4.x es un prototipo de laboratorio. La fidelidad integral de la web STG está **pendiente**, y la conversión offline es parcial. No debe asignarse como plantilla predeterminada en producción.
+
 | Área | Criterio de aceptación | Estado 0.4 |
 |---|---|---|
 | Aplicación de diseño | Aprovechar todo el viewport, navegar entre proyectos, distinguir cambios de contenido y de estilo | Escritorio, páginas y estilos implementados; edición integrada desde artículo pendiente |

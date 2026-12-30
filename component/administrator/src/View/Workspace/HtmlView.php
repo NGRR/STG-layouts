@@ -9,7 +9,7 @@ use STG\Component\Stgbuilder\Administrator\Service\ContentSource;
 class HtmlView extends BaseHtmlView{
  public $categories=[],$styles=[],$canTheme=false,$article=null,$row=[],$history=[],$catalog=[],$q='',$canPublish=false;
  public function display($tpl=null){
-  Store::manage();$this->canTheme=TemplateStyle::canEdit();$this->styles=TemplateStyle::list();$app=Factory::getApplication();$id=$app->input->getInt('id');$this->q=$app->input->getString('q','');
+  Store::manage();$this->canTheme=TemplateStyle::canEdit();$this->styles=TemplateStyle::list();$app=Factory::getApplication();$id=($app->input->getInt('id',0)??0);$this->q=$app->input->getString('q','');
   if($id){$this->categories=ContentSource::categories();$this->article=Store::article($id);$this->row=Store::row($id);$this->history=Store::history($id);$u=Store::user();$this->canPublish=$u->authorise('core.edit.state','com_stgbuilder')&&$u->authorise('core.edit.state','com_content.article.'.$id);}
   else $this->catalog=Store::catalog($this->q);
   $base=preg_replace('~/administrator(?:/index\.php)?$~','',rtrim(\Joomla\CMS\Uri\Uri::base(),'/')).'/';

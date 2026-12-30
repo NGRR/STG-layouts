@@ -10,7 +10,7 @@ class HtmlView extends BaseHtmlView{
  public $styles=[],$row=[],$values=[];
  public function display($tpl=null){
   TemplateStyle::access();$app=Factory::getApplication();$this->styles=TemplateStyle::list();
-  $this->row=TemplateStyle::row($app->input->getInt('style_id'));$this->values=Theme::fromParams(TemplateStyle::params($this->row));
+  $this->row=TemplateStyle::row(($app->input->getInt('style_id',0)??0));$this->values=Theme::fromParams(TemplateStyle::params($this->row));
   $base=Uri::root();$wa=$app->getDocument()->getWebAssetManager();
   $wa->registerAndUseStyle('com_stgbuilder.workspace',$base.'media/com_stgbuilder/css/workspace.css',['version'=>'auto']);
   $wa->registerAndUseScript('com_stgbuilder.studio',$base.'media/com_stgbuilder/js/studio.js',['version'=>'auto'],['defer'=>true]);

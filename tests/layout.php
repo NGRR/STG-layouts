@@ -62,3 +62,5 @@ check(str_contains(Layout::render(make(['type'=>'video','url'=>'images/video.mp4
 check(!str_contains(Layout::render(make(['type'=>'video','url'=>'https://example.org/video'])),'<iframe'),'external media no embed');
 check(str_contains(Layout::render(make(['type'=>'accordions','items'=>[['label'=>'A','value'=>'B']]])),'<details>'),'multiple accordion');
 echo "OK native theme, image collections, validated style controls, source adapter and local video\n";
+
+require __DIR__.'/theme_route.php';

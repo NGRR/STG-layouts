@@ -17,9 +17,9 @@ class DisplayController extends BaseController{
   $app=Factory::getApplication();$response=[];$code=200;
   try{
    Store::manage();if($this->input->getMethod()!=='POST'||!Session::checkToken('post'))throw new \RuntimeException('Token inválido.',403);
-   $p=$this->input->post;Store::article($p->getInt('id',0));
+   $p=$this->input->post;Store::article(($p->getInt('id',0)??0));
    $html=Layout::render($p->get('layout','','raw'),Uri::root(true),true,ContentSource::articles(...));
-   $style=TemplateStyle::row($p->getInt('style_id'));$theme=Theme::fromParams(TemplateStyle::params($style));
+   $style=TemplateStyle::row(($p->getInt('style_id',0)??0));$theme=Theme::fromParams(TemplateStyle::params($style));
    $response=['html'=>$p->getCmd('preview_mode')==='page'?Theme::preview($theme,$html,Uri::root(true).'/'):'<div class="stg-preview-content" style="'.Layout::esc(Theme::css($theme)).'">'.$html.'</div>'];
   }catch(\Throwable $e){$code=in_array($e->getCode(),[400,403,404,409],true)?(int)$e->getCode():500;$response=['error'=>$code===500?'Vista previa no disponible.':$e->getMessage()];}
   http_response_code($code);header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');header('X-Content-Type-Options: nosniff');
@@ -37,7 +37,7 @@ class DisplayController extends BaseController{
  }
  public function themeSave(){
   TemplateStyle::access();if($this->input->getMethod()!=='POST'||!Session::checkToken('post'))throw new \RuntimeException('Token inválido.',403);
-  $p=$this->input->post;$id=$p->getInt('style_id');$app=Factory::getApplication();
+  $p=$this->input->post;$id=($p->getInt('style_id',0)??0);$app=Factory::getApplication();
   try{TemplateStyle::save($id,$p->getString('revision'),$p->get('theme',[],'array'));$app->enqueueMessage('Estilo de plantilla guardado.','message');}
   catch(\Throwable $e){$app->enqueueMessage(in_array($e->getCode(),[400,403,404,409],true)?$e->getMessage():'No se pudo guardar el estilo.','error');}
   $this->setRedirect('index.php?option=com_stgbuilder&view=theme&style_id='.$id);
@@ -46,15 +46,15 @@ class DisplayController extends BaseController{
   $app=Factory::getApplication();$code=200;
   try{
    Store::manage();if($this->input->getMethod()!=='POST'||!Session::checkToken('post'))throw new \RuntimeException('Token inválido.',403);
-   $p=$this->input->post;$id=$p->getInt('id');$expected=$p->getInt('revision',-1);Store::change($id,$expected,'save',$p->get('layout','','raw'));
+   $p=$this->input->post;$id=($p->getInt('id',0)??0);$expected=($p->getInt('revision',-1)??-1);Store::change($id,$expected,'save',$p->get('layout','','raw'));
    $response=['revision'=>$expected+1];
   }catch(\Throwable $e){$code=in_array($e->getCode(),[400,403,404,409],true)?(int)$e->getCode():500;$response=['error'=>$code===500?'No se confirmó el guardado.':$e->getMessage()];}
   http_response_code($code);header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');header('X-Content-Type-Options: nosniff');echo json_encode($response,JSON_HEX_TAG|JSON_INVALID_UTF8_SUBSTITUTE);$app->close();
  }
  public function change(){
   Store::manage();if($this->input->getMethod()!=='POST'||!Session::checkToken('post'))throw new \RuntimeException('Token inválido.',403);
-  $p=$this->input->post;$id=$p->getInt('id',0);$action=$p->getCmd('operation','');$app=Factory::getApplication();
-  try{Store::change($id,$p->getInt('revision',-1),$action,$p->get('layout','','raw'),$p->getInt('previous',0));$app->enqueueMessage('Operación registrada.','message');}
+  $p=$this->input->post;$id=($p->getInt('id',0)??0);$action=$p->getCmd('operation','');$app=Factory::getApplication();
+  try{Store::change($id,($p->getInt('revision',-1)??-1),$action,$p->get('layout','','raw'),($p->getInt('previous',0)??0));$app->enqueueMessage('Operación registrada.','message');}
   catch(\Throwable $e){$ref=bin2hex(random_bytes(6));if(in_array($e->getCode(),[400,403,404,409],true))$msg=$e->getMessage();else{$msg='Operación no confirmada. Código: '.$ref;error_log('STG Builder '.$ref.' '.get_class($e).' '.basename($e->getFile()).':'.$e->getLine());}$app->enqueueMessage($msg,'error');}
   $this->setRedirect('index.php?option=com_stgbuilder&id='.$id);
  }

@@ -2,13 +2,16 @@
 
 Editor de composiciones y plantilla independiente para Joomla 5.4. Versión de laboratorio con código propio y datos sintéticos.
 
-[Paquete 0.4.1-alpha y registro de pruebas](registros/0.4.1-alpha/) · [Descargar ZIP](registros/0.4.1-alpha/pkg_stgbuilder-0.4.1-alpha.zip) · [Versiones anteriores](registros/)
+[Paquete 0.4.2-alpha y registro de pruebas](registros/0.4.2-alpha/) · [Descargar ZIP](registros/0.4.2-alpha/pkg_stgbuilder-0.4.2-alpha.zip) · [Versiones anteriores](registros/)
 
 ## Joomla en el navegador
 
 En la rama dev/joomla-lab, usar Code → Codespaces → Create codespace. La configuración prepara Debian, PHP y MariaDB en el contenedor y obtiene Joomla 5.4.12 desde downloads.joomla.org con SHA-256 fijado para reproducibilidad. El primer arranque crea un sitio vacío e instala el paquete. El arranque depende de que estén disponibles la descarga y los repositorios Debian. No subir archivos de la institución. Mantener el puerto 8080 privado. Codespaces puede consumir cuota.
 
 Desde Puertos abrir 8080 y añadir /administrator/ a la URL. Usuario editorlab. Consultar la clave aleatoria únicamente en la terminal del contenedor con `cat /root/stg-password`. No compartir la clave ni la URL con tokens. Crear un artículo y seguir el registro de pruebas. Si el proxy interfiere con HTTPS o redirecciones, comprobar encabezados y configurar el proxy de confianza sólo dentro del laboratorio. Servidor PHP de desarrollo, sin reescritura Apache. El sitio y la base se descartan al reconstruir el contenedor. Exportar antes los diseños de prueba. No activar visibilidad pública.
+
+## Objetivo central
+Sustitución transparente de la plantilla activa tras migración validada: conservar diseño institucional, rutas, contenido, navegación, módulos, funciones y permisos sin depender del constructor previo. No se considera alcanzado en 0.4.x; probar únicamente en laboratorio. [Criterios de aceptación](docs/alcance-studio.md).
 
 ## STG Studio
 El componente abre el escritorio de diseño a pantalla completa. La sección Plantilla edita parámetros del estilo nativo stginstitucional seleccionado, sin cambiar sus asignaciones. Páginas administra diseños de artículos. Los menús y módulos enlazan a la administración nativa de Joomla mientras se implementan los constructores de regiones y plantillas por contexto.
