@@ -1,4 +1,6 @@
-# STG Studio 0.4.0-alpha
+# STG Studio 0.4.0-alpha — candidato retirado
+
+**No instalar.** CI detectó una regresión de renderizado de video; corregida en 0.4.1-alpha. Se conserva por trazabilidad.
 
 Incremento independiente a partir de 0.3.0-alpha. Laboratorio Joomla 5.4, PHP 8.3, MariaDB 10.11. No instalar en producción sin validación.
 

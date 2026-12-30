@@ -2,7 +2,7 @@
 
 Editor de composiciones y plantilla independiente para Joomla 5.4. Versión de laboratorio con código propio y datos sintéticos.
 
-[Paquete 0.4.0-alpha y registro de pruebas](registros/0.4.0-alpha/) · [Descargar ZIP](registros/0.4.0-alpha/pkg_stgbuilder-0.4.0-alpha.zip) · [Versiones anteriores](registros/)
+[Paquete 0.4.1-alpha y registro de pruebas](registros/0.4.1-alpha/) · [Descargar ZIP](registros/0.4.1-alpha/pkg_stgbuilder-0.4.1-alpha.zip) · [Versiones anteriores](registros/)
 
 ## Joomla en el navegador
 

@@ -108,7 +108,7 @@ final class Layout {
      foreach($b['items'] as $i=>$r)$html.='<div class="stgb-panel" data-stgb-panel="'.$i.'"'.($t==='tabs'?' role="tabpanel"':' role="group" aria-roledescription="diapositiva"').' >'.self::media($r,$root).'<h3>'.$e($r['label']).'</h3><p>'.nl2br($e($r['value']),false).'</p>'.(!empty($r['link'])?'<a href="'.$e(self::href($r['link'],$root)).'">Ver más</a>':'').'</div>';
      $html.='</div>';
     }
-    elseif(in_array($t,['cards','grid','gallery','news','list','video','accordions'],true)){
+    elseif(in_array($t,['cards','grid','gallery','news'],true)){
      $items=$t==='news'?($source?$source($b['source']):[]):$b['items'];
      $html.=($text!==''?'<h2>'.$text.'</h2>':'').'<div class="stgb-cards stgb-collection-'.$t.'">';
      foreach($items as $r)$html.=self::card($r,$root);
